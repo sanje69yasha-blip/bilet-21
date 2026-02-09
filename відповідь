@@ -1,0 +1,37 @@
+# bilet-21
+def max_abs(arr):
+    """Максимальний за модулем елемент масиву"""
+    return max(arr, key=abs)
+
+
+def sum_between_positive(arr):
+    """Сума елементів між першим і другим додатними"""
+    positive_indices = [i for i, x in enumerate(arr) if x > 0]
+
+    if len(positive_indices) < 2:
+        return 0
+
+    start = positive_indices[0]
+    end = positive_indices[1]
+
+    return sum(arr[start + 1:end])
+
+
+def move_zeros_to_end(arr):
+    """Переміщення нульових елементів у кінець масиву"""
+    non_zeros = [x for x in arr if x != 0]
+    zeros = [x for x in arr if x == 0]
+    return non_zeros + zeros
+
+
+# --- Основна програма ---
+n = int(input("Введіть кількість елементів масиву: "))
+A = list(map(float, input("Введіть елементи масиву: ").split()))
+
+max_element = max_abs(A)
+sum_elements = sum_between_positive(A)
+new_array = move_zeros_to_end(A)
+
+print("Максимальний за модулем елемент:", max_element)
+print("Сума елементів між першим і другим додатними:", sum_elements)
+print("Перетворений масив:", new_array)
